@@ -1,21 +1,12 @@
-# Qwik Library ⚡️
+# Velluto ⚡
 
-- [Qwik Docs](https://qwik.dev/)
-- [Discord](https://qwik.dev/chat)
-- [Qwik on GitHub](https://github.com/QwikDev/qwik)
-- [@QwikDev](https://twitter.com/QwikDev)
-- [Vite](https://vitejs.dev/)
-- [Partytown](https://partytown.qwik.dev/)
-- [Mitosis](https://github.com/BuilderIO/mitosis)
-- [Builder.io](https://www.builder.io/)
-
----
+A Qwik UI and UX components pack.
 
 ## Project Structure
 
-Inside your project, you'll see the following directories and files:
+Inside the project, you'll find the following directories and files:
 
-```
+```text
 ├── public/
 │   └── ...
 └── src/
@@ -24,32 +15,42 @@ Inside your project, you'll see the following directories and files:
     └── index.ts
 ```
 
-- `src/components`: Recommended directory for components.
-
-- `index.ts`: The entry point of your component library, make sure all the public components are exported from this file.
+- `src/components`: Components developed for Velluto.
+- `index.ts`: Entry point of the component library. All public components should be exported from here.
 
 ## Development
 
-Development mode uses [Vite's development server](https://vitejs.dev/). For Qwik during development, the `dev` command will also server-side render (SSR) the output. The client-side development modules are loaded by the browser.
+Velluto uses Bun and Vite for development.
 
-```
+Start the development server:
+
+```bash
 bun dev
 ```
 
-> Note: during dev mode, Vite will request many JS files, which does not represent a Qwik production build.
-
 ## Production
 
-The production build should generate the production build of your component library in (./lib) and the typescript type definitions in (./lib-types).
+Build the component library:
 
-```
+```bash
 bun build
 ```
 
-## sideEffects: false
+The production build generates the library in `lib/` and TypeScript definitions in `lib-types/`.
 
-This package is configured with "sideEffects": false in its package.json.<br/>
-This tells bundlers that the module [has no side effects](https://webpack.js.org/guides/tree-shaking/#mark-the-file-as-side-effect-free) when imported.<br/>
-Consequently, to maintain the integrity of tree-shaking optimizations, please ensure your code truly contains no side effects (such as modifying global variables or the DOM upon import).<br/>
-If your module does introduce side effects, remove "sideEffects": false or specify the specific files with side effects.<br/>
-Be sure to only remove it from the specific file where the global is being set. Finally, verify that your build continues to function as expected after making any adjustments to the sideEffects setting.
+## Tech Stack
+
+- [Qwik](https://qwik.dev/)
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- [Material You](https://m3.material.io/)
+- TypeScript
+- Bun
+- Vite
+
+## Acknowledgements
+
+- [Qwik](https://github.com/QwikDev/qwik)
+- [Vite](https://vitejs.dev/)
+- [Partytown](https://partytown.qwik.dev/)
+- [Mitosis](https://github.com/BuilderIO/mitosis)
+- [Builder.io](https://www.builder.io/)

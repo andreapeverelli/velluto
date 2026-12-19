@@ -14,15 +14,6 @@ node_modules
 .rollup.cache
 tsconfig.tsbuildinfo
 
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
 # Editor
 !.vscode/extensions.json
 !.vscode/mcp.json
@@ -37,3 +28,65 @@ lerna-debug.log*
 # Yarn
 .yarn/*
 !.yarn/releases
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Database
+*.sqlite
+
+# Package managers
+package-json.lock
+node_modules.bun
+
+# Diagnostic reports
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage
+coverage
+*.lcov
+.nyc_output
+lib-cov
+
+# Build tools and dependencies
+.grunt
+bower_components
+.lock-wscript
+build/Release
+jspm_packages/
+typings/
+.npm
+.eslintcache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+.node_repl_history
+*.tgz
+.yarn-integrity
+
+# Environment variables
+.env
+.env.test
+
+# Framework caches
+.next
+.nuxt
+.vuepress/dist
+.serverless/
+.fusebox/
+.dynamodb/
+.tern-port
+
