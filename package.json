@@ -58,7 +58,7 @@
     "globals": "17.0.0",
     "np": "^8.0.4",
     "prettier": "3.7.4",
-    "typescript": "5.9.3",
+    "typescript": "7.1.2",
     "typescript-eslint": "8.56.1",
     "vite": "8.3.8",
     "vite-tsconfig-paths": "^4.2.1",
