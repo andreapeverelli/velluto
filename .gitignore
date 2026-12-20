@@ -90,3 +90,6 @@ typings/
 .dynamodb/
 .tern-port
 
+# Vitest
+/dummy-non-existing-folder/
+
