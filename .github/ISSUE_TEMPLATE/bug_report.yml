@@ -1,7 +1,8 @@
 name: Bug report
 description: Report unexpected behavior or a defect in Velluto.
 title: "[Bug]: "
-labels: []
+labels:
+  - bug
 body:
   - type: markdown
     attributes:
