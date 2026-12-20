@@ -1,7 +1,8 @@
 {
-  "name": "my-qwik-library-name",
-  "version": "0.0.1",
-  "description": "Create a Qwik library",
+  "name": "@andreapeverelli/velluto",
+  "version": "0.0.1-alpha.0",
+  "description": "A Qwik UI and UX component library",
+  "license": "LGPL-3.0-only",
   "main": "./lib/index.qwik.mjs",
   "qwik": "./lib/index.qwik.mjs",
   "types": "./lib/index.d.ts",
