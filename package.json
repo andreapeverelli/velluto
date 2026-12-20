@@ -55,7 +55,7 @@
     "@vitest/ui": "^0.34.6",
     "eslint": "10.15.0",
     "eslint-plugin-qwik": "2.0.0-rc.6",
-    "globals": "17.0.0",
+    "globals": "17.15.0",
     "np": "^8.0.4",
     "prettier": "3.7.4",
     "typescript": "5.9.3",
