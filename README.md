@@ -1,10 +1,23 @@
-# Velluto ⚡
+# Velluto
 
-A Qwik UI and UX components pack.
+**A Qwik UI and UX component library.**
+
+Velluto is an open-source component library built for Qwik, designed to provide reusable UI components with a consistent design language inspired by Material You.
+
+The project aims to combine flexible component APIs, thoughtful user experiences, and modern web technologies.
+
+## Design Foundations
+
+Velluto follows these design principles and technologies:
+
+- **Material You:** Design principles, adaptable shapes, and dynamic visual experiences.
+- **Tailwind CSS 4:** Utility-first styling.
+- **Color management:** Support for sRGB, Display P3, and Rec. 2020 color spaces, with appropriate fallbacks.
+- **Typography and icons:** Google Fonts and Material Symbols, with Fontsource integration planned during component development.
 
 ## Project Structure
 
-Inside the project, you'll find the following directories and files:
+The project is organized into the following directories and files:
 
 ```text
 ├── public/
@@ -12,15 +25,35 @@ Inside the project, you'll find the following directories and files:
 └── src/
     ├── components/
     │   └── ...
+    ├── contexts/
+    │   └── ...
     └── index.ts
 ```
 
-- `src/components`: Components developed for Velluto.
-- `index.ts`: Entry point of the component library. All public components should be exported from here.
+- `src/components/`: Reusable UI components developed for Velluto.
+- `src/contexts/`: Shared contexts and providers used by components.
+- `src/index.ts`: Public entry point. All components and utilities intended for consumers should be exported from here.
 
 ## Development
 
 Velluto uses Bun and Vite for development.
+
+### Prerequisites
+
+- [Bun](https://bun.sh/)
+- [Node.js](https://nodejs.org/) (as required by the development tooling)
+
+### Setup
+
+Clone the repository and install dependencies:
+
+```bash
+git clone https://github.com/andreapeverelli/velluto.git
+cd velluto
+bun install
+```
+
+### Development server
 
 Start the development server:
 
@@ -28,29 +61,64 @@ Start the development server:
 bun dev
 ```
 
-## Production
+### Testing
 
-Build the component library:
+Velluto uses Vitest for unit testing.
+
+Run tests once:
 
 ```bash
-bun build
+bun run test
 ```
 
-The production build generates the library in `lib/` and TypeScript definitions in `lib-types/`.
+Start the test runner in watch mode:
 
-## Tech Stack
+```bash
+bun run test.unit
+```
+
+Launch the Vitest UI:
+
+```bash
+bun run test.unit.ui
+```
+
+## Building the Library
+
+The library build and TypeScript declaration generation are separate tasks.
+
+Build the library with Vite:
+
+```bash
+bun run build.lib
+```
+
+Generate TypeScript declarations:
+
+```bash
+bun run build.types
+```
+
+Both outputs are generated in the `lib/` directory.
+
+## Technology Stack
 
 - [Qwik](https://qwik.dev/)
 - [Tailwind CSS 4](https://tailwindcss.com/)
-- [Material You](https://m3.material.io/)
-- TypeScript
-- Bun
-- Vite
+- [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/)
+- [Vitest](https://vitest.dev/)
+- [Bun](https://bun.sh/)
 
 ## Acknowledgements
 
+Velluto is built upon the work of the open-source community.
+
 - [Qwik](https://github.com/QwikDev/qwik)
-- [Vite](https://vitejs.dev/)
-- [Partytown](https://partytown.qwik.dev/)
-- [Mitosis](https://github.com/BuilderIO/mitosis)
-- [Builder.io](https://www.builder.io/)
+- [Vite](https://github.com/vitejs/vite)
+
+## License
+
+Velluto is licensed under the **GNU Lesser General Public License v3.0 (LGPL-3.0-only)**.
+
+See the [LICENSE](./LICENSE) file for the full license text.

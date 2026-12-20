@@ -1,7 +1,8 @@
 {
-  "name": "my-qwik-library-name",
-  "version": "0.0.1",
-  "description": "Create a Qwik library",
+  "name": "@andreapeverelli/velluto",
+  "version": "0.0.1-alpha.0",
+  "description": "A Qwik UI and UX component library",
+  "license": "LGPL-3.0-only",
   "main": "./lib/index.qwik.mjs",
   "qwik": "./lib/index.qwik.mjs",
   "types": "./lib/index.d.ts",
@@ -41,7 +42,9 @@
     "lint": "eslint \"src/**/*.ts*\"",
     "release": "np",
     "start": "vite --open --mode ssr",
-    "test": "echo \"No test specified\" && exit 0",
+    "test": "vitest run components",
+    "test.unit": "vitest components",
+    "test.unit.ui": "vitest --ui components",
     "qwik": "qwik"
   },
   "devDependencies": {
@@ -49,6 +52,7 @@
     "@qwik.dev/core": "2.0.0-rc.6",
     "@qwik.dev/router": "latest",
     "@types/node": "25.6.0",
+    "@vitest/ui": "^0.34.6",
     "eslint": "10.15.0",
     "eslint-plugin-qwik": "2.0.0-rc.6",
     "globals": "17.0.0",
@@ -57,6 +61,7 @@
     "typescript": "5.9.3",
     "typescript-eslint": "8.56.1",
     "vite": "8.3.8",
-    "vite-tsconfig-paths": "^4.2.1"
+    "vite-tsconfig-paths": "^4.2.1",
+    "vitest": "^4.1.10"
   }
 }
