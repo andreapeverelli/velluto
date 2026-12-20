@@ -57,7 +57,7 @@
     "eslint-plugin-qwik": "2.0.0-rc.6",
     "globals": "17.0.0",
     "np": "^8.0.4",
-    "prettier": "3.7.4",
+    "prettier": "3.10.3",
     "typescript": "5.9.3",
     "typescript-eslint": "8.56.1",
     "vite": "8.4.4",
