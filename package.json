@@ -42,9 +42,9 @@
     "lint": "eslint \"src/**/*.ts*\"",
     "release": "np",
     "start": "vite --open --mode ssr",
-    "test": "vitest run components",
-    "test.unit": "vitest components",
-    "test.unit.ui": "vitest --ui components",
+    "test": "vitest run",
+    "test.unit": "vitest",
+    "test.unit.ui": "vitest --ui",
     "qwik": "qwik"
   },
   "devDependencies": {
