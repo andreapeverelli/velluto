@@ -6,6 +6,9 @@
       "name": "my-qwik-library-name",
       "dependencies": {
         "@fontsource-variable/google-sans": "^5.3.5",
+        "@fontsource-variable/material-symbols-outlined": "^5.3.13",
+        "@fontsource-variable/material-symbols-rounded": "^5.3.13",
+        "@fontsource-variable/material-symbols-sharp": "^5.3.13",
       },
       "devDependencies": {
         "@eslint/js": "latest",
@@ -69,6 +72,12 @@
     "@eslint/plugin-kit": ["@eslint/plugin-kit@0.7.3", "", { "dependencies": { "@eslint/core": "^1.2.1", "levn": "^0.4.1" } }, "sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q=="],
 
     "@fontsource-variable/google-sans": ["@fontsource-variable/google-sans@5.3.5", "", {}, "sha512-EmTDQunM1hdxW7CgFV+CDLw13e+qWyyTx0lC7jNHIZFHdMdd6r5HfufJQvw4BTukE+vb7qLb+ngQVrC4nhb6Kw=="],
+
+    "@fontsource-variable/material-symbols-outlined": ["@fontsource-variable/material-symbols-outlined@5.3.13", "", {}, "sha512-vt7HAs0RDwFXL+hOUX+F/noIRYfgnz7LriW8eAh94xeLIwj292PuZEkFCRtR1aBZ9EkvL+/9ul1gg0AbT3tSeA=="],
+
+    "@fontsource-variable/material-symbols-rounded": ["@fontsource-variable/material-symbols-rounded@5.3.13", "", {}, "sha512-28HRa168hCQWBaHXFv61R+zZG6J/61lN5FEPayJ/cqAuXxjIJqa73qgzFwvnxWXv9Ob9ykMew5aQKG7P8qW5yg=="],
+
+    "@fontsource-variable/material-symbols-sharp": ["@fontsource-variable/material-symbols-sharp@5.3.13", "", {}, "sha512-j9GmNYJ4z+uf68e5z5kovAj9l1v9dRGpNnsK/tk8iJCTdCXrzrH7QuKax86djx4xQvWavf7Gp6RN2V2HVYYPDw=="],
 
     "@humanfs/core": ["@humanfs/core@0.19.2", "", { "dependencies": { "@humanfs/types": "^0.15.0" } }, "sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA=="],
 
