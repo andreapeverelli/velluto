@@ -20,4 +20,3 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), a
 - Qwik 2 library scaffold.
 - Tailwind CSS 4 integration.
 - LGPL-3.0-only licensing.
-

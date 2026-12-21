@@ -38,17 +38,17 @@ bun dev
 
 ## Development Commands
 
-| Command | Description |
-|---|---|
-| `bun dev` | Start the development server. |
-| `bun run test` | Run unit tests once. |
-| `bun run test.unit` | Run tests in watch mode. |
-| `bun run test.unit.ui` | Launch the Vitest UI. |
-| `bun run build.lib` | Build the component library. |
-| `bun run build.types` | Generate TypeScript declarations. |
-| `bun run lint` | Run ESLint. |
-| `bun run fmt` | Format the project. |
-| `bun run fmt.check` | Check formatting. |
+| Command                | Description                       |
+| ---------------------- | --------------------------------- |
+| `bun dev`              | Start the development server.     |
+| `bun run test`         | Run unit tests once.              |
+| `bun run test.unit`    | Run tests in watch mode.          |
+| `bun run test.unit.ui` | Launch the Vitest UI.             |
+| `bun run build.lib`    | Build the component library.      |
+| `bun run build.types`  | Generate TypeScript declarations. |
+| `bun run lint`         | Run ESLint.                       |
+| `bun run fmt`          | Format the project.               |
+| `bun run fmt.check`    | Check formatting.                 |
 
 ## Branching Strategy
 
