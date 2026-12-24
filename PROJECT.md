@@ -33,3 +33,5 @@ Its goal is to provide a consistent design system and a high-quality developer e
 - Distinguish existing functionality from proposed functionality.
 - Do not modify project files unless explicitly asked.
 - main and dev branches has push protection; need to make a dedicated branch for making modifications and than pull request them (i.e. chore/dep-update, feature/filled-button)
+- make a new branch for every new task
+- never merge pull requests; pull requests will be merged manually from the admin
