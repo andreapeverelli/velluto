@@ -48,10 +48,13 @@ export const FilledButton = component$<FilledButtonProps>(
 
     const height = "";
     return (
-      <div id={velluto_filled_button_id} class="flex min-h-48 max-w-256">
+      <div
+        id={velluto_filled_button_id}
+        class="vel:flex vel:min-h-48 vel:max-w-256"
+      >
         <button
           id={button_id}
-          class={`flex flex-row ${height}`}
+          class={`vel:flex vel:flex-row ${height}`}
           type="button"
           onClick$={handleClick}
         >
