@@ -15,6 +15,24 @@ Velluto follows these design principles and technologies:
 - **Color management:** Support for sRGB, Display P3, and Rec. 2020 color spaces, with appropriate fallbacks.
 - **Typography and icons:** Google Fonts and Material Symbols, with Fontsource integration planned during component development.
 
+## Utility Prefixing
+
+Velluto prefixes all Tailwind CSS utilities with `vel:` using Tailwind CSS 4's native prefix mechanism:
+
+```css
+@import "tailwindcss" prefix(vel);
+```
+
+In Tailwind CSS 4, prefixes behave like variants and are always placed at the beginning of the class name:
+
+```html
+<!-- In Velluto components -->
+<div class="vel:flex vel:min-h-48">...</div>
+<button class="vel:hover:bg-primary">...</button>
+```
+
+Theme variables are prefixed as well (`--vel-*`), so Velluto's design tokens cannot collide with tokens defined by consuming applications. All utility classes used inside Velluto components must use the `vel:` prefix.
+
 ## Project Structure
 
 The project is organized into the following directories and files:
