@@ -7,7 +7,7 @@ Its goal is to provide a consistent design system and a high-quality developer e
 
 ## Development Stack
 - **Framework:** Qwik 2.0.0 RC6
-- **Styling:** Tailwind CSS 4
+- **Styling:** Tailwind CSS 4, with all utilities prefixed `vel:` via the native `@import "tailwindcss" prefix(vel)` mechanism
 - **Language:** TypeScript
 - **Runtime / Package manager:** Bun
 - **Design system:** Material You design specifications
