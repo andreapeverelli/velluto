@@ -1,0 +1,180 @@
+@utility display-large {
+  font-size: 57px;
+  font-weight: 400;
+  line-height: 64px;
+  letter-spacing: -0.25px;
+}
+@utility display-large-emphasized {
+  font-size: 57px;
+  font-weight: 500;
+  line-height: 64px;
+  letter-spacing: -0.25px;
+}
+@utility display-medium {
+  font-size: 45px;
+  font-weight: 400;
+  line-height: 52px;
+  letter-spacing: 0px;
+}
+@utility display-medium-emphasized {
+  font-size: 45px;
+  font-weight: 500;
+  line-height: 52px;
+  letter-spacing: 0px;
+}
+@utility display-small {
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 44px;
+  letter-spacing: 0px;
+}
+@utility display-small-emphasized {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: 0px;
+}
+@utility headline-large {
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 40px;
+  letter-spacing: 0px;
+}
+@utility headline-large-emphasized {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 40px;
+  letter-spacing: 0px;
+}
+@utility headline-medium {
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 36px;
+  letter-spacing: 0px;
+}
+@utility headline-medium-emphasized {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 36px;
+  letter-spacing: 0px;
+}
+@utility headline-small {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
+  letter-spacing: 0px;
+}
+@utility headline-small-emphasized {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: 0px;
+}
+@utility title-large {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 28px;
+  letter-spacing: 0px;
+}
+@utility title-large-emphasized {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: 0px;
+}
+@utility title-medium {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 25.707112970711px;
+  letter-spacing: 0.15638319226523px;
+}
+@utility title-medium-emphasized {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 25.707112970711px;
+  letter-spacing: 0.15638319226523px;
+}
+@utility title-small {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21.422594142259px;
+  letter-spacing: 0.10425546151015px;
+}
+@utility title-small-emphasized {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 21.422594142259px;
+  letter-spacing: 0.10425546151015px;
+}
+@utility body-large {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25.707112970711px;
+  letter-spacing: 0.50123783078519px;
+}
+@utility body-large-emphasized {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 25.707112970711px;
+  letter-spacing: 0.50123783078519px;
+}
+@utility body-medium {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21.422594142259px;
+  letter-spacing: 0.25061891539259px;
+}
+@utility body-medium-emphasized {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21.422594142259px;
+  letter-spacing: 0.25061891539259px;
+}
+@utility body-small {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 17.138075313808px;
+  letter-spacing: 0.40099026462815px;
+}
+@utility body-small-emphasized {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 17.138075313808px;
+  letter-spacing: 0.40099026462815px;
+}
+@utility label-large {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21.422594142259px;
+  letter-spacing: 0.10425546151015px;
+}
+@utility label-large-emphasized {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 21.422594142259px;
+  letter-spacing: 0.10425546151015px;
+}
+@utility label-medium {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 17.138075313808px;
+  letter-spacing: 0.52127730755077px;
+}
+@utility label-medium-emphasized {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 17.138075313808px;
+  letter-spacing: 0.52127730755077px;
+}
+@utility label-small {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 17.138075313808px;
+  letter-spacing: 0.52127730755077px;
+}
+@utility label-small-emphasized {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 17.138075313808px;
+  letter-spacing: 0.52127730755077px;
+}

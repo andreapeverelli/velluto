@@ -93,3 +93,5 @@ typings/
 # Vitest
 /dummy-non-existing-folder/
 
+# PHX
+.phx/

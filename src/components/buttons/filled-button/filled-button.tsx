@@ -155,9 +155,9 @@ const SIZE_METRICS: Record<FilledButtonSize, SizeMetrics> = {
 const BASE_CLASSES =
   "vel:inline-flex vel:items-center vel:justify-center vel:relative " +
   "vel:cursor-pointer vel:bg-primary vel:text-on-primary " +
-  "vel:enabled:hover:bg-state-primary-on-primary-008 " +
-  "vel:focus-visible:bg-state-primary-on-primary-010 " +
-  "vel:enabled:active:bg-state-primary-on-primary-010 " +
+  "vel:enabled:hover:bg-primary--on-primary--008 " +
+  "vel:focus-visible:bg-primary--on-primary--010 " +
+  "vel:enabled:active:bg-primary--on-primary--010 " +
   "vel:focus-visible:outline-[3px] vel:focus-visible:outline-offset-2 " +
   "vel:focus-visible:outline-secondary " +
   "vel:disabled:bg-on-surface/10 vel:disabled:text-on-surface/38 " +
@@ -165,7 +165,8 @@ const BASE_CLASSES =
   "vel:after:absolute vel:after:left-1/2 vel:after:top-1/2 " +
   "vel:after:-translate-x-1/2 vel:after:-translate-y-1/2 " +
   "vel:after:h-[48px] vel:after:w-full vel:after:min-w-[48px] " +
-  "vel:after:content-['']";
+  "vel:after:content-[''] " +
+  "vel:animate-expressive-fast-effects-[all]";
 
 /**
  * A Material You (M3 Expressive) filled button: the highest-emphasis

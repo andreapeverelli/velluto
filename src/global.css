@@ -1,4 +1,7 @@
 @import "tailwindcss" prefix(vel);
+@import "./theme/palette-utilities.css";
+@import "./theme/typescale-utilities.css";
+@import "./theme/motion-utilities.css";
 
 /**
  * WHAT IS THIS FILE?
