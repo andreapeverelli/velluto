@@ -1,0 +1,71 @@
+@utility animate-expressive-fast-spatial-* {
+    transition-property: --value([*]);
+    transition-duration: 350ms;
+    transition-timing-function: cubic-bezier(0.42, 1.67, 0.21, 0.9);
+}
+
+@utility animate-expressive-default-spatial-* {
+    transition-property: --value([*]);
+    transition-duration: 500ms;
+    transition-timing-function: cubic-bezier(0.38, 1.21, 0.22, 1);
+}
+
+@utility animate-expressive-slow-spatial-* {
+    transition-property: --value([*]);
+    transition-duration: 650ms;
+    transition-timing-function: cubic-bezier(0.39, 1.29, 0.35, 0.98);
+}
+
+@utility animate-expressive-fast-effects-* {
+    transition-property: --value([*]);
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.31, 0.94, 0.34, 1);
+}
+
+@utility animate-expressive-default-effects-* {
+    transition-property: --value([*]);
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.34, 0.80, 0.34, 1);
+}
+
+@utility animate-expressive-slow-effects-* {
+    transition-property: --value([*]);
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.34, 0.88, 0.34, 1);
+}
+
+@utility animate-standard-fast-spatial-* {
+    transition-property: --value([*]);
+    transition-duration: 350ms;
+    transition-timing-function: cubic-bezier(0.27, 1.06, 0.18, 1);
+}
+
+@utility animate-standard-default-spatial-* {
+    transition-property: --value([*]);
+    transition-duration: 500ms;
+    transition-timing-function: cubic-bezier(0.27, 1.06, 0.18, 1);
+}
+
+@utility animate-standard-slow-spatial-* {
+    transition-property: --value([*]);
+    transition-duration: 750ms;
+    transition-timing-function: cubic-bezier(0.27, 1.06, 0.18, 1);
+}
+
+@utility animate-standard-fast-effects-* {
+    transition-property: --value([*]);
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.31, 0.94, 0.34, 1);
+}
+
+@utility animate-standard-default-effects-* {
+    transition-property: --value([*]);
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.34, 0.80, 0.34, 1);
+}
+
+@utility animate-standard-slow-effects-* {
+    transition-property: --value([*]);
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.34, 0.88, 0.34, 1);
+}
