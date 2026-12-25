@@ -165,8 +165,7 @@ const BASE_CLASSES =
   "vel:after:absolute vel:after:left-1/2 vel:after:top-1/2 " +
   "vel:after:-translate-x-1/2 vel:after:-translate-y-1/2 " +
   "vel:after:h-[48px] vel:after:w-full vel:after:min-w-[48px] " +
-  "vel:after:content-[''] " +
-  "vel:animate-expressive-fast-effects-[all]";
+  "vel:after:content-['']";
 
 /**
  * A Material You (M3 Expressive) filled button: the highest-emphasis
