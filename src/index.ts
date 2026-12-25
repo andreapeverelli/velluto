@@ -6,3 +6,7 @@
  */
 
 export { ShapeContext } from "./contexts/shape-context/shape-context";
+export {
+  FilledButton,
+  type FilledButtonProps,
+} from "./components/buttons/filled-button/filled-button";
