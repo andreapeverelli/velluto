@@ -138,20 +138,45 @@ test("[FilledButton]: Should use the square shape corners for the sharp shape", 
 });
 
 test("[FilledButton]: Should apply the M3 size metrics for every size", async () => {
-  const expected: Record<FilledButtonSize, [string, string, string]> = {
-    // [height, icon font size, label typography]
-    xsmall: ["vel:h-[32px]", "vel:text-[20px]", "vel:label-large"],
-    small: ["vel:h-[40px]", "vel:text-[20px]", "vel:label-large"],
-    medium: ["vel:h-[56px]", "vel:text-[24px]", "vel:title-medium"],
-    large: ["vel:h-[96px]", "vel:text-[32px]", "vel:headline-small"],
-    xlarge: ["vel:h-[136px]", "vel:text-[40px]", "vel:headline-large"],
+  const expected: Record<FilledButtonSize, [string, string, string, string]> = {
+    // [height, icon font size, label typography, label font role]
+    xsmall: [
+      "vel:h-[32px]",
+      "vel:text-[20px]",
+      "vel:label-large",
+      "velluto-support-font",
+    ],
+    small: [
+      "vel:h-[40px]",
+      "vel:text-[20px]",
+      "vel:label-large",
+      "velluto-support-font",
+    ],
+    medium: [
+      "vel:h-[56px]",
+      "vel:text-[24px]",
+      "vel:title-medium",
+      "velluto-main-font",
+    ],
+    large: [
+      "vel:h-[96px]",
+      "vel:text-[32px]",
+      "vel:headline-small",
+      "velluto-main-font",
+    ],
+    xlarge: [
+      "vel:h-[136px]",
+      "vel:text-[40px]",
+      "vel:headline-large",
+      "velluto-main-font",
+    ],
   };
 
   const entries = Object.entries(expected) as Array<
-    [FilledButtonSize, [string, string, string]]
+    [FilledButtonSize, [string, string, string, string]]
   >;
 
-  for (const [size, [height, icon, label]] of entries) {
+  for (const [size, [height, icon, label, font]] of entries) {
     const { screen } = await renderOnce(
       <FilledButton label="Login" leading_icon="login" size={size} />,
     );
@@ -160,6 +185,7 @@ test("[FilledButton]: Should apply the M3 size metrics for every size", async ()
       screen.querySelector("button")?.getAttribute("class") ?? "";
     expect(buttonClasses).toContain(height);
     expect(buttonClasses).toContain(label);
+    expect(buttonClasses).toContain(font);
 
     // The icon font size lives on the icon span, not on the button.
     const iconClasses =
@@ -168,6 +194,30 @@ test("[FilledButton]: Should apply the M3 size metrics for every size", async ()
         ?.getAttribute("class") ?? "";
     expect(iconClasses).toContain(icon);
   }
+});
+
+test("[FilledButton]: Should animate the shape morph while pressed", async () => {
+  const { screen } = await renderOnce(<FilledButton label="Login" />);
+
+  const classes = screen.querySelector("button")?.getAttribute("class") ?? "";
+  // The M3 pressed shape morph uses the fast spatial spring
+  // (md.comp.button.pressed.container.corner-size.motion.spring), approximated
+  // by the Velluto motion utility; it is disabled under reduced motion.
+  expect(classes).toContain(
+    "vel:animate-expressive-fast-spatial-[border-radius]",
+  );
+  expect(classes).toContain("vel:motion-reduce:transition-none");
+});
+
+test("[FilledButton]: Should draw the focus ring while pressed", async () => {
+  const { screen } = await renderOnce(<FilledButton label="Login" />);
+
+  const classes = screen.querySelector("button")?.getAttribute("class") ?? "";
+  // The same M3 focus indicator (secondary, 3px, 2px offset) is drawn on
+  // :active as well, so a press always gives visible feedback.
+  expect(classes).toContain("vel:enabled:active:outline-[3px]");
+  expect(classes).toContain("vel:enabled:active:outline-offset-2");
+  expect(classes).toContain("vel:enabled:active:outline-secondary");
 });
 
 test("[FilledButton]: Should guarantee a 48x48px minimum interactive area", async () => {

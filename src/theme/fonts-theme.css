@@ -1,0 +1,80 @@
+/*
+ * Font-family theme classes.
+ *
+ * The `@font-face` declarations are provided by the @fontsource packages:
+ * - Material Symbols: imported by the components that render icons
+ *   (e.g. `@fontsource-variable/material-symbols-rounded`).
+ * - Google Sans: imported by the application entry point
+ *   (e.g. `@fontsource-variable/google-sans` in `src/routes/index.ts`).
+ *
+ * This file only defines the classes that select the font families, so the
+ * font stacks stay in one place and components stay decoupled from the
+ * concrete family names.
+ */
+
+/*
+ * Material Symbols icon ligature classes.
+ *
+ * The three variants mirror the Material Symbols style axes: the container
+ * shape context (`ShapeContext`) selects which variant an icon uses, so the
+ * icon style follows the surrounding shape language (rounded / outlined /
+ * sharp). The variable fonts expose FILL, wght, GRAD and opsz axes; the
+ * defaults of each font are used unless overridden.
+ *
+ * Font size is intentionally NOT set here: components size icons with their
+ * own typography utilities (e.g. `vel:text-[20px]`).
+ */
+.material-symbols-rounded,
+.material-symbols-outlined,
+.material-symbols-sharp {
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+}
+
+.material-symbols-rounded {
+  font-family: "Material Symbols Rounded Variable";
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined Variable";
+}
+
+.material-symbols-sharp {
+  font-family: "Material Symbols Sharp Variable";
+}
+
+/*
+ * Velluto text font classes.
+ *
+ * - `velluto-main-font`: the M3 "brand" typeface, used by the Display,
+ *   Headline and Title type roles.
+ * - `velluto-support-font`: the M3 "plain" typeface, used by the Body and
+ *   Label type roles.
+ *
+ * For now both classes reference Google Sans; they are kept separate so the
+ * two roles can diverge later without touching the components.
+ */
+.velluto-main-font,
+.velluto-support-font {
+  font-family:
+    "Google Sans Variable",
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    "Noto Sans",
+    sans-serif;
+}
