@@ -50,6 +50,7 @@
   "devDependencies": {
     "@eslint/js": "latest",
     "@qwik.dev/core": "2.0.0-rc.6",
+    "@qwik.dev/mcp": "^2.0.0-rc.6",
     "@qwik.dev/router": "^2.0.0-rc.6",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "26.6.12",
