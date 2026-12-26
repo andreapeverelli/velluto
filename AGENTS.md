@@ -171,12 +171,27 @@ Do not modify the reviewed implementation unless explicitly requested.
 
 ## 6. Sub-Agent Orchestration
 
-Delegation is optional. Do not spawn agents simply because the capability is available.
-
 ### When to delegate
 
-Good candidates include:
+Delegation is a must. I want u to delegate as much as possible.
 
+When delegation is mandatory.
+
+1. Decompose the task into independent workstreams.
+2. Invoke the appropriate subagents using the subagent tool.
+3. Launch independent investigations in parallel.
+4. Wait for their actual results.
+5. Consolidate findings before proceeding.
+
+IMPORTANT:
+- Announcing an intention to delegate is NOT delegation.
+- Do not begin implementation before completing mandatory delegation.
+- Do not simulate subagent findings yourself.
+- If delegation fails, explicitly report the failure.
+
+Good delegations examples include:
+
+- Researching a problem's solution
 - Independent investigations of different modules.
 - Parallel reviews of separate components.
 - Documentation research alongside implementation.
@@ -186,10 +201,7 @@ Good candidates include:
 
 Avoid delegation when:
 
-- The task is small or straightforward.
-- The work is highly interdependent.
-- Multiple agents would need to modify the same files.
-- Coordination overhead would exceed the expected benefit.
+- Multiple agents would need to modify the same files at the same time.
 
 ### Delegation rules
 
