@@ -7,6 +7,11 @@
 
 import { $, component$, useContextProvider, useSignal } from "@qwik.dev/core";
 
+// Google Sans (@fontsource-variable) provides the @font-face declarations
+// for the `velluto-main-font` / `velluto-support-font` theme classes; the
+// application entry point owns the text font, components own the icon font.
+import "@fontsource-variable/google-sans";
+
 import { ShapeContext } from "../contexts/shape-context/shape-context";
 import { FilledButton } from "../components/buttons/filled-button/filled-button";
 
@@ -109,10 +114,12 @@ export default component$(() => {
 
       <footer class="vel:max-w-160 vel:text-sm vel:opacity-70">
         <p>
-          Note: color, typography, state-layer and Material Symbols font classes
-          are supplied by the Velluto theme. Until those tokens are integrated
-          the buttons render with unstyled browser defaults; structure,
-          accessibility and interaction are fully functional.
+          Color, state-layer, typography and motion come from the Velluto theme
+          (`src/theme/`). The label font is Google Sans (imported here via
+          `@fontsource-variable/google-sans`) and the leading icons use the
+          Material Symbols variant that matches the active shape context. Press
+          the buttons to see the shape-morph animation and the pressed focus
+          ring.
         </p>
       </footer>
     </main>

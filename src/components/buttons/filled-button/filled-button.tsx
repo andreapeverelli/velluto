@@ -67,6 +67,8 @@ interface SizeMetrics {
   icon: string;
   /** Label typography role. */
   label: string;
+  /** Label font-family class (Google Sans role of the type role). */
+  font: string;
   /** Corner radius of the square shape at rest. */
   square_radius: string;
   /** Corner radius of the shape morph while pressed. */
@@ -78,13 +80,17 @@ interface SizeMetrics {
  * token sets (`md.comp.button.{xsmall,small,medium,large,xlarge}` and
  * `ButtonDefaults`):
  *
- * | size   | height | icon | label          | padding | icon–label space | square radius | pressed radius |
- * |--------|--------|------|----------------|---------|------------------|---------------|----------------|
- * | xsmall | 32     | 20   | label-large    | 12      | 4                | 12            | 8              |
- * | small  | 40     | 20   | label-large    | 16      | 8                | 12            | 8              |
- * | medium | 56     | 24   | title-medium   | 24      | 8                | 16            | 12             |
- * | large  | 96     | 32   | headline-small | 48      | 12               | 28            | 16             |
- * | xlarge | 136    | 40   | headline-large | 64      | 16               | 28            | 16             |
+ * | size   | height | icon | label          | font               | padding | icon–label space | square radius | pressed radius |
+ * |--------|--------|------|----------------|--------------------|---------|------------------|---------------|----------------|
+ * | xsmall | 32     | 20   | label-large    | support (Label)    | 12      | 4                | 12            | 8              |
+ * | small  | 40     | 20   | label-large    | support (Label)    | 16      | 8                | 12            | 8              |
+ * | medium | 56     | 24   | title-medium   | main (Title)       | 24      | 8                | 16            | 12             |
+ * | large  | 96     | 32   | headline-small | main (Headline)    | 48      | 12               | 28            | 16             |
+ * | xlarge | 136    | 40   | headline-large | main (Headline)    | 64      | 16               | 28            | 16             |
+ *
+ * The label font role follows the M3 type-role split: Display/Headline/Title
+ * roles use `velluto-main-font`, Body/Label roles use
+ * `velluto-support-font` (both currently reference Google Sans).
  *
  * Every class string is written as a complete literal so the Tailwind
  * scanner can detect it.
@@ -96,6 +102,7 @@ const SIZE_METRICS: Record<FilledButtonSize, SizeMetrics> = {
     gap: "vel:gap-[4px]",
     icon: "vel:text-[20px]",
     label: "vel:label-large",
+    font: "velluto-support-font",
     square_radius: "vel:rounded-[12px]",
     pressed_radius: "vel:enabled:active:rounded-[8px]",
   },
@@ -105,6 +112,7 @@ const SIZE_METRICS: Record<FilledButtonSize, SizeMetrics> = {
     gap: "vel:gap-[8px]",
     icon: "vel:text-[20px]",
     label: "vel:label-large",
+    font: "velluto-support-font",
     square_radius: "vel:rounded-[12px]",
     pressed_radius: "vel:enabled:active:rounded-[8px]",
   },
@@ -114,6 +122,7 @@ const SIZE_METRICS: Record<FilledButtonSize, SizeMetrics> = {
     gap: "vel:gap-[8px]",
     icon: "vel:text-[24px]",
     label: "vel:title-medium",
+    font: "velluto-main-font",
     square_radius: "vel:rounded-[16px]",
     pressed_radius: "vel:enabled:active:rounded-[12px]",
   },
@@ -123,6 +132,7 @@ const SIZE_METRICS: Record<FilledButtonSize, SizeMetrics> = {
     gap: "vel:gap-[12px]",
     icon: "vel:text-[32px]",
     label: "vel:headline-small",
+    font: "velluto-main-font",
     square_radius: "vel:rounded-[28px]",
     pressed_radius: "vel:enabled:active:rounded-[16px]",
   },
@@ -132,6 +142,7 @@ const SIZE_METRICS: Record<FilledButtonSize, SizeMetrics> = {
     gap: "vel:gap-[16px]",
     icon: "vel:text-[40px]",
     label: "vel:headline-large",
+    font: "velluto-main-font",
     square_radius: "vel:rounded-[28px]",
     pressed_radius: "vel:enabled:active:rounded-[16px]",
   },
@@ -142,11 +153,23 @@ const SIZE_METRICS: Record<FilledButtonSize, SizeMetrics> = {
  *
  * Color and state-layer tokens (provided by the Velluto theme):
  * - rest: `vel:bg-primary` container with `vel:text-on-primary` content
- * - hovered: `vel:bg-state-primary-on-primary-008` (M3 hover state layer, 8%)
- * - focused: `vel:bg-state-primary-on-primary-010` (M3 focus state layer, 10%)
- * - pressed: `vel:bg-state-primary-on-primary-010` (M3 pressed state layer, 10%)
+ * - hovered: `vel:bg-primary--on-primary--008` (M3 hover state layer, 8%)
+ * - focused: `vel:bg-primary--on-primary--010` (M3 focus state layer, 10%)
+ * - pressed: `vel:bg-primary--on-primary--010` (M3 pressed state layer, 10%)
  * - disabled: `vel:bg-on-surface/10` container, `vel:text-on-surface/38` content
- * - focus ring: `vel:outline-secondary`, 3px wide, 2px offset
+ *
+ * Focus and pressed indicator (M3 `md.sys.state.focus-indicator`):
+ * **secondary** color, 3px wide, 2px offset. The focus ring is drawn on
+ * `:focus-visible` (keyboard focus); the same ring is also drawn while the
+ * button is pressed (`:active`), so a press always gives visible feedback.
+ *
+ * Press animation: the M3 Expressive button morphs its corner radius between
+ * the resting shape and the pressed shape (`md.comp.button.pressed.container.shape`)
+ * with a spring (`md.comp.button.pressed.container.corner-size.motion.spring`,
+ * fast spatial: damping 0.6, stiffness 800). The shape morph is animated with
+ * the Velluto motion utility `vel:animate-expressive-fast-spatial-*`, the CSS
+ * approximation of that spring (350ms, cubic-bezier(0.42, 1.67, 0.21, 0.9)),
+ * and disabled under `prefers-reduced-motion`.
  *
  * The interactive area is guaranteed to be at least 48×48px through an
  * invisible `::after` pseudo-element (see the `vel:after:*` classes):
@@ -160,8 +183,12 @@ const BASE_CLASSES =
   "vel:enabled:active:bg-primary--on-primary--010 " +
   "vel:focus-visible:outline-[3px] vel:focus-visible:outline-offset-2 " +
   "vel:focus-visible:outline-secondary " +
+  "vel:enabled:active:outline-[3px] vel:enabled:active:outline-offset-2 " +
+  "vel:enabled:active:outline-secondary " +
   "vel:disabled:bg-on-surface/10 vel:disabled:text-on-surface/38 " +
   "vel:disabled:cursor-default " +
+  "vel:animate-expressive-fast-spatial-[border-radius] " +
+  "vel:motion-reduce:transition-none " +
   "vel:after:absolute vel:after:left-1/2 vel:after:top-1/2 " +
   "vel:after:-translate-x-1/2 vel:after:-translate-y-1/2 " +
   "vel:after:h-[48px] vel:after:w-full vel:after:min-w-[48px] " +
@@ -225,7 +252,7 @@ export const FilledButton = component$<FilledButtonProps>(
       <button
         type={type}
         disabled={disabled}
-        class={`${BASE_CLASSES} ${metrics.height} ${metrics.padding} ${metrics.gap} ${metrics.label} ${container_radius} ${metrics.pressed_radius}`}
+        class={`${BASE_CLASSES} ${metrics.height} ${metrics.padding} ${metrics.gap} ${metrics.label} ${metrics.font} ${container_radius} ${metrics.pressed_radius}`}
         onClick$={handleClick}
       >
         {icon}

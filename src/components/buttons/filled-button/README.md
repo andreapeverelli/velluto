@@ -69,6 +69,19 @@ Metrics transcribed from the M3 Expressive common button token sets
 The `"small"` size uses the M3 Expressive recommended 16px horizontal padding
 (the 24px padding is deprecated).
 
+Each size also carries the font role of its label typography, following the M3
+type-role split: Display/Headline/Title roles use `velluto-main-font`,
+Body/Label roles use `velluto-support-font` (both classes currently reference
+Google Sans; see `src/theme/fonts-theme.css`).
+
+| Size   | Label typography | Font role class        |
+| ------ | ---------------- | ---------------------- |
+| xsmall | `label-large`    | `velluto-support-font` |
+| small  | `label-large`    | `velluto-support-font` |
+| medium | `title-medium`   | `velluto-main-font`    |
+| large  | `headline-small` | `velluto-main-font`    |
+| xlarge | `headline-large` | `velluto-main-font`    |
+
 ## Shapes
 
 The active shape is consumed from `ShapeContext`
@@ -86,7 +99,8 @@ Expressive rule that only the button container has round/square shapes.
 
 While pressed, the container shape morphs to the M3 pressed corner radius
 (`vel:enabled:active:rounded-*`), per the Expressive "shape morphs when
-pressed" behavior.
+pressed" behavior; the morph is animated, see
+[Press animation](#press-animation).
 
 ## States
 
@@ -103,10 +117,25 @@ Filled button color mapping (M3 filled configuration):
 | Disabled | `md.comp.button.disabled.label-text.opacity`            | `on-surface` @ **38%** |
 
 Focus indicator (M3 `md.sys.state.focus-indicator`): **secondary** color,
-**3px** thickness, **2px** outer offset, drawn on `:focus-visible` only.
+**3px** thickness, **2px** outer offset, drawn on `:focus-visible`. The same
+ring is also drawn while the button is pressed (`:active`), so a press always
+gives visible feedback.
 
 Hover/pressed state layers are guarded with `:enabled`, focus uses
 `:focus-visible`, and disabled uses the native `:disabled` pseudo-class.
+
+### Press animation
+
+M3 Expressive buttons morph their corner radius between the resting shape and
+the pressed shape (`md.comp.button.pressed.container.shape`: 8dp/12dp/16dp per
+size) with a spring (`md.comp.button.pressed.container.corner-size.motion.spring`,
+fast spatial: damping 0.6, stiffness 800).
+
+The morph is animated with the Velluto motion utility
+`vel:animate-expressive-fast-spatial-[border-radius]` — the CSS approximation
+of that spring (350ms, `cubic-bezier(0.42, 1.67, 0.21, 0.9)`) — applied to
+the base button, so both the press-in and the release-out transitions animate.
+It is disabled under `prefers-reduced-motion` (`vel:motion-reduce:transition-none`).
 
 ## Touch target
 
@@ -137,31 +166,35 @@ or larger.
   provider exists, so it composes anywhere without mandatory providers.
 - All state styling is CSS-only: no hydration-required JavaScript for states.
 
-## Required theme tokens
+## Theme integration
 
-The component references Velluto theme classes that are supplied by the
-forthcoming typography/palette/state-layer integration:
+The component consumes Velluto theme classes, all defined under `src/theme/`
+and imported by `src/global.css`:
 
-| Class pattern                                                                     | Purpose                                                                                  |
-| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `vel:label-large`, `vel:title-medium`, `vel:headline-small`, `vel:headline-large` | Label typography per size                                                                |
-| `vel:bg-primary`, `vel:text-on-primary`                                           | Rest container/content colors                                                            |
-| `vel:bg-on-surface/10`, `vel:text-on-surface/38`                                  | Disabled container/content (Tailwind opacity modifiers)                                  |
-| `vel:outline-secondary`                                                           | Focus indicator color                                                                    |
-| `vel:bg-state-primary-on-primary-008`                                             | Hovered state layer (8%)                                                                 |
-| `vel:bg-state-primary-on-primary-010`                                             | Focused/pressed state layer (10%)                                                        |
-| `material-symbols-rounded`, `material-symbols-outlined`, `material-symbols-sharp` | Material Symbols font-family classes (fontsource packages are imported by the component) |
-| `.velluto-main-font` / `.velluto-body-font`                                       | Main/body font (Google Sans), applied at document level                                  |
+| Class pattern                                                                     | Source                                                                                                                      |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `vel:label-large`, `vel:title-medium`, `vel:headline-small`, `vel:headline-large` | `theme/typescale-utilities.css` (label typography per size)                                                                 |
+| `velluto-main-font`, `velluto-support-font`                                       | `theme/fonts-theme.css` (Google Sans roles)                                                                                 |
+| `material-symbols-rounded`, `material-symbols-outlined`, `material-symbols-sharp` | `theme/fonts-theme.css` (font-family); the `@fontsource-variable/material-symbols-*` packages are imported by the component |
+| `vel:bg-primary`, `vel:text-on-primary`                                           | `theme/palette-utilities.css` (rest container/content colors)                                                               |
+| `vel:bg-on-surface/10`, `vel:text-on-surface/38`                                  | Tailwind opacity modifiers over `theme/palette-utilities.css`                                                               |
+| `vel:outline-secondary`                                                           | Focus/pressed indicator color                                                                                               |
+| `vel:bg-primary--on-primary--008`, `vel:bg-primary--on-primary--010`              | `theme/palette-utilities.css` (hovered / focused / pressed state layers)                                                    |
+| `vel:animate-expressive-fast-spatial-*`, `vel:motion-reduce:*`                    | `theme/motion-utilities.css` (press shape-morph animation)                                                                  |
 
-Until these tokens exist, buttons render with unstyled browser defaults;
-structure, accessibility and interaction remain fully functional.
+The Google Sans `@font-face` declarations come from `@fontsource-variable/google-sans`,
+imported by the application entry point (`src/routes/index.ts` in the showcase).
+Library consumers are responsible for loading a Google Sans (or fallback) font
+when they use the `velluto-main-font` / `velluto-support-font` classes.
 
 ## Testing
 
 `filled-button.spec.tsx` covers: label rendering, enabled/disabled state,
 `type` for form composition, icon rendering per shape context (including
-`aria-hidden`), pill vs. square container shapes, per-size metrics, the 48×48px
-touch target, `onClick` invocation, and the `ShapeContext` fallback.
+`aria-hidden`), pill vs. square container shapes, per-size metrics including
+the label font role, the press shape-morph animation classes, the pressed
+focus ring, the 48×48px touch target, `onClick` invocation, and the
+`ShapeContext` fallback.
 
 Note: Qwik's test `trigger` helper invokes Qwik handlers directly and does not
 emulate the browser's native suppression of click events on disabled controls,
