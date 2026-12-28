@@ -106,14 +106,22 @@ const SIZE_METRICS: Record<FilledButtonSize, SizeMetrics> = {
 const BASE_CLASSES =
   "vel:inline-flex vel:items-center vel:justify-center vel:relative vel:isolate vel:overflow-hidden " +
   "vel:cursor-pointer vel:bg-primary vel:text-on-primary " +
-  "vel:enabled:hover:bg-primary--on-primary--008 " +
-  "vel:focus-visible:bg-primary--on-primary--010 " +
-  "vel:enabled:active:bg-primary--on-primary--010 " +
+  "vel:before:absolute vel:before:inset-0 " +
+  "vel:before:pointer-evernts-none " +
+  "vel:before:rounded-[inherit] " +
+  "vel:before:opacity-0 " +
+  "vel:before:content-[''] " +
+  "vel:before:w-full " +
+  "vel:before:h-full " +
+  "vel:enabled:hover:before:bg-on-primary " +
+  "vel:enabled:hover:before:opacity-8 " +
+  "vel:focus-visible:[&::before]:bg-on-primary " +
+  "vel:focus-visible:[&::before]:opacity-10 " +
   "vel:focus-visible:outline-[3px] vel:focus-visible:outline-offset-2 " +
   "vel:focus-visible:outline-secondary " +
   "vel:disabled:opacity-10 vel:disabled:[&>span]:opacity-38" +
   "vel:disabled:cursor-default " +
-  "vel:animate-expressive-fast-spatial-[border-radius] " +
+  "vel:transition-[border-radius_var(--expressive-fast-spatial)] " +
   "vel:motion-reduce:transition-none " +
   "vel:after:absolute vel:after:left-1/2 vel:after:top-1/2 " +
   "vel:after:-translate-x-1/2 vel:after:-translate-y-1/2 " +
@@ -145,12 +153,9 @@ const Ripple = component$<RippleProps>(({
     ) return  "fade-out";
 
     if(status !== "fade-out") return status;
-
-    if(status === "fade-out") return "animate";
   });
 
   const handleTransitionEnd = $((event: TransitionEvent) => {
-    console.log(event.propertyName);
     if(event.propertyName === "clip-path") {
       clip_path_ended.value = true;
     }
@@ -170,7 +175,7 @@ const Ripple = component$<RippleProps>(({
         "vel:inset-0",
         "vel:bg-on-primary",
         "vel:opacity-10",
-        "vel:animate-expressive-fast-effects-[clip-path,opacity]",
+        "vel:transition-[clip-path_var(--animate-expressive-fast-effects),opacity_var(--animate-expressive-fast-effects)]",
         "vel:[clip-path:circle(0_at_var(--x,_50%)_var(--y,_50%))]",
         "vel:[&:is(.animate,.fade-out)]:[clip-path:circle(var(--radius)_at_var(--x)_var(--y))]",
         "vel:[&.fade-out]:opacity-0",
@@ -224,7 +229,7 @@ export const FilledButton = component$<FilledButtonProps>(
       button.setPointerCapture(event.pointerId);
 
       const rect = button.getBoundingClientRect();
-93.391
+
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
 
