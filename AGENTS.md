@@ -173,9 +173,7 @@ Do not modify the reviewed implementation unless explicitly requested.
 
 ### When to delegate
 
-Delegation is a must. I want u to delegate as much as possible.
-
-When delegation is mandatory.
+I want u to delegate as much as possible when needed.
 
 1. Decompose the task into independent workstreams.
 2. Invoke the appropriate subagents using the subagent tool.

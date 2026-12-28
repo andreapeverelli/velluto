@@ -37,3 +37,11 @@ body {
   padding: 0;
   line-height: inherit;
 }
+
+@media (prefers-color-scheme: dark) {
+  body{
+    background-color: black;
+    color: white;
+  }
+}
+
