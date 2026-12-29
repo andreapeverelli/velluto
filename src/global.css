@@ -39,9 +39,8 @@ body {
 }
 
 @media (prefers-color-scheme: dark) {
-  body{
+  body {
     background-color: black;
     color: white;
   }
 }
-

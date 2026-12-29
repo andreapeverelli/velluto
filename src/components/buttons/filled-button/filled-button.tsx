@@ -137,58 +137,51 @@ interface RippleProps {
   remove: QRL<(arg0: string) => void>;
 }
 
-const Ripple = component$<RippleProps>(({
-  span_key,
-  x,
-  y,
-  radius,
-  status,
-  remove,
-}) => {
-  const clip_path_ended = useSignal<boolean>(false);
-  const animation_state = useComputed$(() => {
-    if(
-      status === "fade-out" &&
-      clip_path_ended.value === true
-    ) return  "fade-out";
+const Ripple = component$<RippleProps>(
+  ({ span_key, x, y, radius, status, remove }) => {
+    const clip_path_ended = useSignal<boolean>(false);
+    const animation_state = useComputed$(() => {
+      if (status === "fade-out" && clip_path_ended.value === true)
+        return "fade-out";
 
-    if(status !== "fade-out") return status;
-  });
+      if (status !== "fade-out") return status;
+    });
 
-  const handleTransitionEnd = $((event: TransitionEvent) => {
-    if(event.propertyName === "clip-path") {
-      clip_path_ended.value = true;
-    }
+    const handleTransitionEnd = $((event: TransitionEvent) => {
+      if (event.propertyName === "clip-path") {
+        clip_path_ended.value = true;
+      }
 
-    if(event.propertyName === "opacity") {
-      remove(span_key);
-    }
-  });
+      if (event.propertyName === "opacity") {
+        remove(span_key);
+      }
+    });
 
-  return (
-    <span
-      key={span_key}
-      class={[
-        animation_state.value,
-        "vel:absolute",
-        "vel:content-['']",
-        "vel:inset-0",
-        "vel:bg-on-primary",
-        "vel:opacity-10",
-        "vel:transition-[clip-path_var(--animate-expressive-fast-effects),opacity_var(--animate-expressive-fast-effects)]",
-        "vel:[clip-path:circle(0_at_var(--x,_50%)_var(--y,_50%))]",
-        "vel:[&:is(.animate,.fade-out)]:[clip-path:circle(var(--radius)_at_var(--x)_var(--y))]",
-        "vel:[&.fade-out]:opacity-0",
-      ]}
-      style={{
-        "--x": x + "px",
-        "--y": y + "px",
-        "--radius": radius + "px",
-      }}
-      onTransitionEnd$={handleTransitionEnd}
-    />
-  );
-});
+    return (
+      <span
+        key={span_key}
+        class={[
+          animation_state.value,
+          "vel:absolute",
+          "vel:content-['']",
+          "vel:inset-0",
+          "vel:bg-on-primary",
+          "vel:opacity-10",
+          "vel:transition-[clip-path_var(--animate-expressive-fast-effects),opacity_var(--animate-expressive-fast-effects)]",
+          "vel:[clip-path:circle(0_at_var(--x,_50%)_var(--y,_50%))]",
+          "vel:[&:is(.animate,.fade-out)]:[clip-path:circle(var(--radius)_at_var(--x)_var(--y))]",
+          "vel:[&.fade-out]:opacity-0",
+        ]}
+        style={{
+          "--x": x + "px",
+          "--y": y + "px",
+          "--radius": radius + "px",
+        }}
+        onTransitionEnd$={handleTransitionEnd}
+      />
+    );
+  },
+);
 
 type RippleStore = {
   key: string;
@@ -216,14 +209,16 @@ export const FilledButton = component$<FilledButtonProps>(
     const shape_variant = shape.value;
 
     const container_radius =
-      shape_variant === "sharp" ? metrics.square_radius : metrics.rounded_radius;
+      shape_variant === "sharp"
+        ? metrics.square_radius
+        : metrics.rounded_radius;
 
     const button_ref = useSignal<HTMLButtonElement>();
     const ripple_states = useStore<Record<string, RippleStore>>({});
     const last_ripple_key = useSignal<string>("");
 
     const startAnimation = $((event: PointerEvent) => {
-      if(event.button !== 0) return;
+      if (event.button !== 0) return;
 
       const button = button_ref.value as HTMLButtonElement;
       button.setPointerCapture(event.pointerId);
@@ -234,8 +229,8 @@ export const FilledButton = component$<FilledButtonProps>(
       const y = event.clientY - rect.top;
 
       const radius = Math.hypot(
-          Math.max(x, rect.width - x),
-          Math.max(y, rect.height - y)
+        Math.max(x, rect.width - x),
+        Math.max(y, rect.height - y),
       );
 
       const ripple_key = crypto.randomUUID();
@@ -272,7 +267,7 @@ export const FilledButton = component$<FilledButtonProps>(
           metrics.icon,
           "vel:leading-none",
           "vel:shrink-0",
-          "z-100"
+          "z-100",
         ]}
         aria-hidden="true"
       >
