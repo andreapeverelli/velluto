@@ -9,14 +9,22 @@ Its goal is to provide a consistent design system and a high-quality developer e
 ## Development Stack
 
 - **Framework:** Qwik 2.0.0 RC6
-- **Styling:** Tailwind CSS 4
+- **Styling:** Tailwind CSS 4 with "vel:" prefix
 - **Language:** TypeScript
 - **Runtime / Package manager:** Bun
-- **Design system:** Material You design specifications
+- **Design system:** Material You design specifications; TokenCatalog for reference.
 - **Color system:** OkLch defined colors for handling sRGB, Display P3, Rec. 2020 etc.
 - **Typography:** Google Fonts through Fontsource packages
 - **Icons:** Material Symbols through Fontsource packages
 - **Development environment:** Arch Linux x86_64, X11, i3wm
+
+## Custom Theme and Utilities
+
+- Palette utilities: i.e. "vel:bg-primary" will load light/defualt-contrast. light/high-contrast, dark/default-contrast and dark/high-contrast OkLch color values. For making states a state layer is applied (::before or span elements) with the CSS opacity value.
+- Typescale utilities: i.e. "vel:body-large" will load font-size, font-weight, line-height and letter-spacing. For font-family and other font settings rely on .velluto-main-font for display/headline/title and .velluto-support-font.
+- Motion theme: i.e. "vel:transition-[opacity_var(--expressive-fast-effects)]" will provide the transition duration and curve for being composed into transition properties.
+- Fonts: Fontsource fonts will be loaded from src/routes/index.tsx and are intended to not be exposed outside of "bun dev" environment. The final user will need to provide them when using Velluto inside their project. The component can access them with `.velluto-main-font` for display/headline/title and `.velluto-support-font` for body/label.
+- Icons: Fontsource Material Symbols will be loaded inside each component that supports an icon and will be loaded in all their variants for supporting the `ShapeContext` consumed by the component. Can access them with `.material-symbols-rounded`, `.material-symbols-outlined` and  `.material-symbols-sharp`
 
 ## Project Principles
 
@@ -43,6 +51,5 @@ https://github.com/andreapeverelli/velluto
 - `ARCHITECTURE.md` — verified technical architecture and implementation conventions.
 - `ROADMAP.md` — current priorities and planned work.
 - `DECISIONS.md` — accepted architectural and product decisions.
-- `.opencode/templates/task.md` — reusable task-definition template.
 
 Do not treat placeholders in these documents as established project facts. Update documentation only when information is verified or explicitly decided.
