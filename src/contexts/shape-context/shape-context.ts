@@ -7,5 +7,8 @@
 
 import { createContextId, type Signal } from "@qwik.dev/core";
 
+export type Shape =
+  "rounded" | "outlined" | "sharp";
+
 export const ShapeContext =
-  createContextId<Signal<"rounded" | "outlined" | "sharp">>("rounded");
+  createContextId<Signal<Shape>>("rounded");
