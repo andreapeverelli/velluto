@@ -24,7 +24,7 @@ Its goal is to provide a consistent design system and a high-quality developer e
 - Typescale utilities: i.e. "vel:body-large" will load font-size, font-weight, line-height and letter-spacing. For font-family and other font settings rely on .velluto-main-font for display/headline/title and .velluto-support-font.
 - Motion theme: i.e. "vel:transition-[opacity_var(--expressive-fast-effects)]" will provide the transition duration and curve for being composed into transition properties.
 - Fonts: Fontsource fonts will be loaded from src/routes/index.tsx and are intended to not be exposed outside of "bun dev" environment. The final user will need to provide them when using Velluto inside their project. The component can access them with `.velluto-main-font` for display/headline/title and `.velluto-support-font` for body/label.
-- Icons: Fontsource Material Symbols will be loaded inside each component that supports an icon and will be loaded in all their variants for supporting the `ShapeContext` consumed by the component. Can access them with `.material-symbols-rounded`, `.material-symbols-outlined` and  `.material-symbols-sharp`
+- Icons: Fontsource Material Symbols will be loaded inside each component that supports an icon and will be loaded in all their variants for supporting the `ShapeContext` consumed by the component. Can access them with `.material-symbols-rounded`, `.material-symbols-outlined` and `.material-symbols-sharp`
 
 ## Project Principles
 
@@ -36,7 +36,16 @@ Its goal is to provide a consistent design system and a high-quality developer e
 - Avoid unnecessary dependencies.
 - Prefer maintainable, predictable implementations over clever abstractions.
 
+## CODING STYLE
+
+- constants: screaming snake case. i.e. `BASE_STYLES`.
+- variables: snake case. i.e. `span_ref`.
+- classes/types/interfaces: pascal case. i.e. `ShapeContext`.
+- functions: camel case. i.e. `runCommand`.
+- directory and file names: kebab case. i.e. `filled-button/filled-button.tsx`
+
 ## References (in order of importance)
+
 - TokenCatalog website/MCP: https://tokencatalog.dev/md3/
 - Material You website: https://m3.material.io/
 - Material You Android implementation GitHub repository: https://github.com/material-components/material-components-android/

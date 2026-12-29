@@ -4,8 +4,8 @@
 
 ## Decision Index
 
-| ID | Title | Status | Date |
-|---|---|---|---|
+| ID      | Title            | Status                             | Date         |
+| ------- | ---------------- | ---------------------------------- | ------------ |
 | ADR-001 | [Decision title] | [Proposed / Accepted / Superseded] | [YYYY-MM-DD] |
 
 ---
