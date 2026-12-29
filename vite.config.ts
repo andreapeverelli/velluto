@@ -4,7 +4,7 @@ import { defineConfig } from "vite";
 import pkg from "./package.json";
 import tsconfigPaths from "vite-tsconfig-paths";
 import tailwindcss from "@tailwindcss/vite";
-import { qwikMcp } from '@qwik.dev/mcp';
+import { qwikMcp } from "@qwik.dev/mcp";
 const { dependencies = {}, peerDependencies = {} } = pkg as any;
 const makeRegex = (dep) => new RegExp(`^${dep}(/.*)?$`);
 const excludeAll = (obj) => Object.keys(obj).map(makeRegex);

@@ -6,7 +6,7 @@
 
   /* Expressive — Effects */
   --motion-expressive-fast-effects: 150ms cubic-bezier(0.31, 0.94, 0.34, 1);
-  --motion-expressive-default-effects: 200ms cubic-bezier(0.34, 0.80, 0.34, 1);
+  --motion-expressive-default-effects: 200ms cubic-bezier(0.34, 0.8, 0.34, 1);
   --motion-expressive-slow-effects: 300ms cubic-bezier(0.34, 0.88, 0.34, 1);
 
   /* Standard — Spatial */
@@ -16,6 +16,6 @@
 
   /* Standard — Effects */
   --motion-standard-fast-effects: 150ms cubic-bezier(0.31, 0.94, 0.34, 1);
-  --motion-standard-default-effects: 200ms cubic-bezier(0.34, 0.80, 0.34, 1);
+  --motion-standard-default-effects: 200ms cubic-bezier(0.34, 0.8, 0.34, 1);
   --motion-standard-slow-effects: 300ms cubic-bezier(0.34, 0.88, 0.34, 1);
 }
