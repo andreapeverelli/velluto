@@ -107,7 +107,7 @@ const BASE_CLASSES =
   "vel:inline-flex vel:items-center vel:justify-center vel:relative vel:isolate vel:overflow-hidden " +
   "vel:cursor-pointer vel:bg-primary vel:text-on-primary " +
   "vel:before:absolute vel:before:inset-0 " +
-  "vel:before:pointer-evernts-none " +
+  "vel:before:pointer-events-none " +
   "vel:before:rounded-[inherit] " +
   "vel:before:opacity-0 " +
   "vel:before:content-[''] " +
