@@ -60,7 +60,7 @@
     "globals": "17.0.0",
     "np": "^8.0.4",
     "prettier": "3.10.3",
-    "prettier-plugin-tailwindcss": "^0.6.14",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5",
     "typescript": "5.9.3",
     "typescript-eslint": "8.56.1",
