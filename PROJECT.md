@@ -36,14 +36,6 @@ Its goal is to provide a consistent design system and a high-quality developer e
 - Avoid unnecessary dependencies.
 - Prefer maintainable, predictable implementations over clever abstractions.
 
-## CODING STYLE
-
-- constants: screaming snake case. i.e. `BASE_STYLES`.
-- variables: snake case. i.e. `span_ref`.
-- classes/types/interfaces: pascal case. i.e. `ShapeContext`.
-- functions: camel case. i.e. `runCommand`.
-- directory and file names: kebab case. i.e. `filled-button/filled-button.tsx`
-
 ## References (in order of importance)
 
 - TokenCatalog website/MCP: https://tokencatalog.dev/md3/
